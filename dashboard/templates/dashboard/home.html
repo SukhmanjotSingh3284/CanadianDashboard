@@ -1,0 +1,12 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Canadian Data Dashboard</h1>
+    <p class="lead">
+        This Django web application allows users to upload a Canadian population CSV dataset,
+        store it in a SQLite database, and display data visualizations.
+    </p>
+    <a href="/upload/" class="btn btn-primary btn-lg mt-3">Upload CSV File</a>
+</div>
+{% endblock %}

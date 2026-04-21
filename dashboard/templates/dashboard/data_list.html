@@ -1,0 +1,28 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<h2>Stored Data</h2>
+
+{% if records %}
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Province</th>
+            <th>Year</th>
+            <th>Population</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.province }}</td>
+            <td>{{ record.year }}</td>
+            <td>{{ record.population }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No data available. Please upload a CSV file first.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<h2>Upload CSV File</h2>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if message %}
+    <div class="alert alert-success">{{ message }}</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="mt-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Upload</button>
+</form>
+
+<div class="mt-4">
+    <h5>Expected CSV Format:</h5>
+    <pre>province,year,population
+Alberta,2020,4428112
+Ontario,2020,14734014
+British Columbia,2020,5147712</pre>
+</div>
+{% endblock %}

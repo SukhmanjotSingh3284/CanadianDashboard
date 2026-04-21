@@ -1,0 +1,80 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<h2>Data Visualizations</h2>
+
+{% if latest_year %}
+    <div class="mb-5">
+        <h4>Total Population by Province</h4>
+        <canvas id="chart1"></canvas>
+    </div>
+
+    <div class="mb-5">
+        <h4>Population Trend by Year</h4>
+        <canvas id="chart2"></canvas>
+    </div>
+
+    <div class="mb-5">
+        <h4>Top Provinces by Population in {{ latest_year }}</h4>
+        <canvas id="chart3"></canvas>
+    </div>
+
+    <script>
+        const provinces = {{ provinces|safe }};
+        const totals = {{ totals|safe }};
+        const years = {{ years|safe }};
+        const yearlyTotals = {{ yearly_totals|safe }};
+        const topProvinces = {{ top_provinces|safe }};
+        const topValues = {{ top_values|safe }};
+
+        new Chart(document.getElementById('chart1'), {
+            type: 'bar',
+            data: {
+                labels: provinces,
+                datasets: [{
+                    label: 'Total Population',
+                    data: totals,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        new Chart(document.getElementById('chart2'), {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [{
+                    label: 'Population Trend',
+                    data: yearlyTotals,
+                    borderWidth: 1,
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        new Chart(document.getElementById('chart3'), {
+            type: 'bar',
+            data: {
+                labels: topProvinces,
+                datasets: [{
+                    label: 'Population in Latest Year',
+                    data: topValues,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+{% else %}
+    <p>No chart data available. Please upload a CSV file first.</p>
+{% endif %}
+{% endblock %}
